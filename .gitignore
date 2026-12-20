@@ -1,0 +1,21 @@
+# Java / Maven
+backend/target/
+*.class
+*.jar
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+
+# Env & local DB
+.env
+.env.*
+!.env.example
+*.mv.db
+*.trace.db
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
