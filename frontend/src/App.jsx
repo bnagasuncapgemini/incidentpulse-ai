@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import {
   Activity, AlertTriangle, CheckCircle2, Flame, Plus, Search, Sparkles
 } from 'lucide-react';
-import { api } from './api';
+import { api, API_BASE } from './api';
 import MetricCard from './components/MetricCard';
 import IncidentModal from './components/IncidentModal';
 import IncidentDetail from './components/IncidentDetail';
@@ -38,7 +38,7 @@ export default function App() {
       setError('');
       setSelectedId((prev) => (prev && list.some((i) => i.id === prev) ? prev : list[0]?.id || null));
     } catch (err) {
-      setError('Cannot reach Spring Boot API on localhost:8080. Make sure the backend is running.');
+      setError(`Cannot reach API at ${API_BASE} (${err.message || 'network/CORS error'}).`);
     }
   }, [search, severity, status]);
 
@@ -71,7 +71,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
-      {/* Header */}
       <header className="sticky top-0 z-20 bg-slate-950/85 backdrop-blur-md border-b border-slate-800 px-4 sm:px-6 py-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -108,7 +107,6 @@ export default function App() {
           </div>
         )}
 
-        {/* KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <MetricCard label="Total Incidents" value={metrics?.totalIncidents ?? '—'} icon={Activity} accent="text-indigo-400" />
           <MetricCard label="Open Active" value={metrics?.openIncidents ?? '—'} icon={AlertTriangle} accent="text-amber-400" />
@@ -116,7 +114,6 @@ export default function App() {
           <MetricCard label="Resolved" value={metrics?.resolvedIncidents ?? '—'} icon={CheckCircle2} accent="text-emerald-400" />
         </div>
 
-        {/* Filter Bar */}
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="relative flex-1 min-w-[200px]">
             <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -151,7 +148,6 @@ export default function App() {
           </select>
         </div>
 
-        {/* Main Split View */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div className="lg:col-span-5 space-y-2.5">
             {incidents.map((inc) => (

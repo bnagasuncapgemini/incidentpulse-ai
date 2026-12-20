@@ -1,5 +1,5 @@
 const envBase = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
-const API_BASE = envBase ? `${envBase}/api` : '/api';
+export const API_BASE = envBase ? `${envBase}/api` : '/api';
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -12,7 +12,7 @@ async function request(path, options = {}) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const details = data.details ? ' — ' + Object.values(data.details).join(', ') : '';
-    throw new Error((data.error || 'Request failed') + details);
+    throw new Error((data.error || `HTTP ${res.status}`) + details);
   }
   return data;
 }
